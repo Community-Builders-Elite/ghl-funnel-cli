@@ -1,0 +1,41 @@
+{
+  "manifest_version": 3,
+  "name": "GHL API Capture",
+  "version": "1.4",
+  "description": "Captures your GHL login tokens (and optionally internal API calls) from your logged-in browser session, for local CLI use only.",
+  "permissions": ["storage", "downloads"],
+  "host_permissions": [
+    "https://backend.leadconnectorhq.com/*",
+    "https://client-app-automation-workflows.leadconnectorhq.com/*",
+    "https://app.gohighlevel.com/*",
+    "https://app.groupfuel.io/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://client-app-automation-workflows.leadconnectorhq.com/*",
+        "https://app.gohighlevel.com/*",
+        "https://app.groupfuel.io/*"
+      ],
+      "all_frames": true,
+      "run_at": "document_start",
+      "world": "MAIN",
+      "js": ["recorder.js"]
+    },
+    {
+      "matches": [
+        "https://client-app-automation-workflows.leadconnectorhq.com/*",
+        "https://app.gohighlevel.com/*",
+        "https://app.groupfuel.io/*"
+      ],
+      "all_frames": true,
+      "run_at": "document_start",
+      "world": "ISOLATED",
+      "js": ["bridge.js"]
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "GHL API Capture"
+  }
+}

@@ -1,0 +1,12 @@
+# NEVER commit your secrets
+.env
+
+# Captured API data (may contain account info / tokens)
+captures/
+*.captures.json
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
